@@ -1,0 +1,144 @@
+{% include 'admin_header.html' %}
+
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 0;
+    background: url("/static/hos2.avif") center/cover no-repeat;
+  }
+
+  #hero {
+    background-color: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    text-align: center;
+    padding: 80px 0;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+  }
+
+  th, td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #555;
+  }
+
+  th {
+    background-color: #3498db;
+    color: #fff;
+  }
+
+  .btn {
+    padding: 8px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  .btn-primary {
+    background-color: #2ecc71;
+    color: #fff;
+  }
+
+  .btn-success {
+    background-color: #e74c3c;
+    color: #fff;
+  }
+
+  .btn-info {
+    background-color: #17a2b8;
+    color: #fff;
+  }
+
+  /* Fix to ensure clicks work */
+  #hero * {
+    pointer-events: auto;
+  }
+</style>
+
+<!-- ======= Hero Section ======= -->
+<section id="hero" class="d-flex flex-column justify-content-center"
+style="background: url('/static/hos2.avif') center/cover no-repeat;">
+  
+  <div class="container" data-aos="zoom-in" data-aos-delay="100">
+
+    <p>
+      <span class="typed" 
+            data-typed-items="HOSPITALS"
+            style="font-weight:bold; color:white; font-size:50px;">
+      </span>
+    </p>
+
+    <table class="table">
+      <tr>
+        <th>Sno</th>
+        <th>Image</th>
+        <th>Hospital Name</th>
+        <th>Place</th>
+        <th>Landmark</th>
+        <th>Latitude</th>
+        <th>Longitude</th>
+        <th>Phone</th>
+        <th>Email</th>
+        <th>Status</th>
+        <th>Action</th>
+        <th>Doctors</th>
+      </tr>
+
+      {% for row in data['hospitals'] %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td><img src="/{{ row['h_photo'] }}" width="130px" height="100px"></td>
+
+        <td>{{ row['hospital_name'] }}</td>
+        <td>{{ row['place'] }}</td>
+        <td>{{ row['landmark'] }}</td>
+        <td>{{ row['latitiude'] }}</td>
+        <td>{{ row['longitude'] }}</td>
+        <td>{{ row['phone'] }}</td>
+        <td>{{ row['email'] }}</td>
+        <td>{{ row['status'] }}</td>
+
+        <td>
+          {% if row['status'] == 'approved' %}
+            <a href="?action=reject&hid={{ row['hospital_id'] }}&lid={{ row['login_id'] }}" class="btn btn-success">Reject</a>
+          {% else %}
+            <a href="?action=approve&hid={{ row['hospital_id'] }}&lid={{ row['login_id'] }}" class="btn btn-primary">Approve</a>
+          {% endif %}
+        </td>
+
+        <td>
+          {% if row['status'] == 'approved' %}
+            <a href="admin_view_doctor?hid={{ row['hospital_id'] }}" class="btn btn-info">View Doctors</a>
+          {% else %}
+            <span style="color:gray;">-</span>
+          {% endif %}
+        </td>
+        
+      </tr>
+      {% endfor %}
+
+    </table>
+
+  </div>
+
+</section>
+<!-- End Hero -->
+
+<main id="main">
+{% include 'footer.html' %}

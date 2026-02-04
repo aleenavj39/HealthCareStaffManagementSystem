@@ -1,0 +1,181 @@
+
+{% include 'nurse_header.html' %}
+
+    <h1>Leave Request</h1>
+
+    <form method="post">
+        <table>
+            <tr>
+                <th>From Date</th>
+                <td>
+                    <input type="date" name="from_date" id="from_date" required>
+                </td>
+            </tr>
+
+            <tr>
+                <th>To Date</th>
+                <td>
+                    <input type="date" name="to_date" id="to_date" required disabled>
+                </td>
+            </tr>
+
+            <tr>
+                <th>Reason</th>
+                <td>
+                    <input type="text" name="reason" required>
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2">
+                    <input type="submit" name="submit" value="Submit">
+                </td>
+            </tr>
+        </table>
+    </form>
+
+    <div class="records">
+        <h2 style="text-align:center;">Leave History</h2>
+
+        <table>
+            <tr>
+                <th>From Date</th>
+                <th>To Date</th>
+                <th>Reason</th>
+            </tr>
+
+            {% for i in data['view'] %}
+            <tr>
+                <td>{{ i['from_date'] }}</td>
+                <td>{{ i['to_date'] }}</td>
+                <td>{{ i['reason'] }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="3">No leave requests found</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <script>
+        // Get today's date
+        const today = new Date().toISOString().split('T')[0];
+
+        const fromDate = document.getElementById("from_date");
+        const toDate = document.getElementById("to_date");
+
+        // Disable past dates
+        fromDate.min = today;
+
+        fromDate.addEventListener("change", function () {
+            toDate.disabled = false;
+            toDate.min = fromDate.value;
+        });
+    </script>
+
+{% include 'footer.html' %}
+
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f8fb;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 30px;
+            color: #2c7be5;
+        }
+
+        /* Form styling */
+        form {
+            background: #ffffff;
+            width: 450px;
+            margin: 30px auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 10px;
+        }
+
+        td {
+            padding: 10px;
+        }
+
+        input[type="date"],
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            padding: 10px;
+            background-color: #2c7be5;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #1a5dc9;
+        }
+
+        /* Leave Records Table */
+        .records {
+            width: 80%;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .records table {
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .records th {
+            background-color: #2c7be5;
+            color: white;
+            text-align: center;
+        }
+
+        .records td {
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .records tr:hover {
+            background-color: #f1f5ff;
+        }
+
+        @media (max-width: 600px) {
+            form {
+                width: 90%;
+            }
+
+            .records {
+                width: 95%;
+            }
+        }
+    </style>

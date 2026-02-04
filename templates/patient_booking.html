@@ -1,0 +1,171 @@
+{% include 'patientheader.html' %}
+
+<div class="page-wrapper">
+
+<div class="content">
+
+<style>
+/* Page Background */
+body {
+    background-image: url(/static/hos2.avif);
+    font-family: Arial, sans-serif;
+}
+
+/* Sticky Footer Setup */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+/* Page Title */
+h1 {
+    text-align: center;
+    font-size: 46px;
+    font-weight: bold;
+    color: #4b0c69;
+    margin-top:100px;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+
+.page-wrapper {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.content {
+    flex: 1;
+}
+
+/* Container */
+.table-container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 20px auto;
+}
+
+/* Card */
+.card {
+    background: #ffffff;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    border-left: 6px solid #6a0dad;
+}
+
+/* Row Layout Inside Card */
+.card-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr) auto;
+    gap: 15px;
+    align-items: center;
+    padding: 10px 0;
+}
+
+.card-row div {
+    font-size: 15px;
+    color: #333;
+}
+
+/* Headings */
+.card-header {
+    font-weight: bold;
+    color: #6a0dad;
+    margin-bottom: 5px;
+}
+
+/* Button */
+.card-btn {
+    padding: 10px 15px;
+    background-color: rgb(48, 15, 77);
+    color: #fff;
+    border-radius: 8px;
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+.card-btn:hover {
+    background-color: #4b0c69;
+}
+
+/* Paid */
+.paid-label {
+    color: green;
+    font-weight: bold;
+}
+
+/* Sticky Footer (important) */
+.sticky-footer {
+    background: rgba(0,0,0,0.85);
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 14px;
+    width: 100%;
+    margin-top: auto;
+}
+</style>
+
+
+<form action="" method="post">
+
+    <h1>Doctors</h1>
+
+<div class="table-container">
+
+    {% for row in data['booking'] %}
+    <div class="card">
+        <div class="card-row">
+            <div>
+                <div class="card-header">Doctor</div>
+                Dr.{{ row['dfirst_name'] }} {{ row['dlast_name'] }}
+            </div>
+            <div>
+                <div class="card-header">Patient</div>
+                {{ row['first_name'] }}
+            </div>
+            <div>
+                <div class="card-header">Date</div>
+                {{ row['appointment_date'] }}
+            </div>
+            <div>
+                <div class="card-header">Time</div>
+                {{ row['ftime'] }} - {{ row['ttime'] }}
+            </div>
+            <div>
+                <div class="card-header">Status</div>
+                {{ row['status'] }}
+            </div>
+            <div>
+                {% if row['status'] == 'pending' %}
+                <a href="patient_payment?appointment_id={{ row['appointment_id'] }}" 
+                   class="card-btn">
+                   ₹500 <br> Confirm
+                </a>
+                {% else %}
+                <span class="paid-label">Paid</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+</div>
+
+</form>
+
+</div> <!-- content end -->
+
+<footer class="sticky-footer">
+    © {{ current_year }} Hospital Appointment System
+</footer>
+
+</div> <!-- wrapper end -->
+
+{% include 'footer.html' %}

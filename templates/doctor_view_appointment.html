@@ -1,0 +1,79 @@
+{% include 'doctor_header.html' %}
+
+<div class="container">
+<form action="" method="post">
+    <h1>Appointments</h1>
+<table>
+    <tr>
+        <th>Patient Name</th>
+        <th>Gender</th>
+        <th>Phone</th>
+        <th>Appointment Date</th>
+        <th>Appointment Time</th>
+        <th>Disease Predicted</th>
+        <th>Prediction Image</th>
+        <th>Prediction Date</th>
+        <th>Prescription</th>
+        <!-- <th>Files</th> -->
+        <th>Chat</th>
+    </tr>
+
+    {% for row in data['booking'] %}
+    <tr>
+        <td>{{ row['first_name'] }}</td>
+        <td>{{ row['gender'] }}</td>
+        <td>{{ row['phone'] }}</td>
+        <td>{{ row['appointment_date'] }}</td>
+        <td>{{ row['ftime'] }} - {{ row['ttime'] }}</td>
+
+        {% if row['image_id'] and row['image_id'] != 0 %}
+            <td>{{ row['predict_out'] }}</td>
+            <td><img src="/{{ row['predict_image'] }}" alt="Prediction Image" width="80"></td>
+            <td>{{ row['predict_date'] }}</td>
+        {% else %}
+            <td colspan="3" style="text-align:center; color:gray;">No Prediction Available</td>
+        {% endif %}
+
+        <td>
+            <a href="doctor_upload_prescription?aid={{ row['appointment_id'] }}" class="btn btn-primary">
+                Prescription
+            </a>
+        </td>
+        <!-- <td>
+            <a href="doctor_view_files?" class="btn btn-primary">
+                Files
+            </a>
+        </td> -->
+        <td>
+            <a href="doctor_chat?name={{row['first_name']}}&id={{row['login_id']}}" class="btn btn-success">
+                Chat
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+</form>
+</div>
+
+<hr>
+
+<style>
+/* Table Styling */
+.checked { color: orange; }
+html, body { height: 100%; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-image: url(/static/hos2.avif); margin:0; padding:0; display:flex; flex-direction:column; }
+footer { margin-top:auto; }
+
+.container { max-width: 1000px; margin: 40px auto; padding: 20px; flex-grow: 1; }
+table { width: 100%; border-collapse: collapse; background: #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.1); border-radius: 8px; overflow: hidden; margin-top: 70px; }
+th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid #ddd; }
+th { background-color: #3498db; color: white; font-size: 16px; }
+tr:hover { background-color: #f0f0f0; }
+
+.btn { padding: 8px 16px; text-decoration: none; border-radius: 6px; font-size: 14px; display: inline-block; transition: 0.3s; }
+.btn-primary { background-color: #2ecc71; color: #fff; }
+.btn-primary:hover { background-color: #27ae60; }
+.btn-danger { background-color: #e74c3c; color: #fff; }
+.btn-danger:hover { background-color: #c0392b; }
+
+hr { position: fixed; bottom: 0; width: 100%; border: 0; border-top: 2px solid #ccc; background: white; z-index: 1000; }
+</style>

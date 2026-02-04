@@ -1,0 +1,256 @@
+{% include 'hospitals_header.html' %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Nurse</title>
+</head>
+
+<body>
+
+
+    <!-- ======= Hero Section ======= -->
+    <section id="hero" class="d-flex flex-column justify-content-center"
+        style="height: 300px; background: url('/static/hos2.avif') center center no-repeat; background-size: cover;">
+        <div class="container">
+            <p>
+                <span class="hero-title">MANAGE NURSE</span>
+            </p>
+        </div>
+    </section>
+    <!-- End Hero -->
+    <center>
+        <h1 class="page-title">Nurses</h1>
+
+        <form action="" method="post">
+
+            {% if data['up'] %}
+            <!-- ===== Update Nurse ===== -->
+            <table class="form-table">
+                <tr>
+                    <th>Name</th>
+                    <td><input type="text" name="Name" value="{{ data['up'][0]['nurse_name'] }}"></td>
+                </tr>
+
+                <tr>
+                    <th>Gender</th>
+                    <td><input type="text" name="Gender" value="{{ data['up'][0]['gender'] }}"></td>
+                </tr>
+
+                <tr>
+                    <th>Phone</th>
+                    <td><input type="text" name="Nursephone" value="{{ data['up'][0]['phone'] }}"></td>
+                </tr>
+
+                <tr>
+                    <td colspan="2">
+                        <input type="submit" name="update" value="Update">
+                    </td>
+                </tr>
+            </table>
+
+            {% else %}
+            <!-- ===== Add Nurse ===== -->
+            <table class="form-table">
+                <tr>
+                    <th>Name</th>
+                    <td><input type="text" name="NurseName" required></td>
+                </tr>
+
+                <tr>
+                    <th>Gender</th>
+                    <td>
+                        <input type="radio" name="Gender" checked value="Male" id="male">
+                        <label for="male">Male</label>
+
+                        <input type="radio" name="Gender" value="Female" id="female">
+                        <label for="female">Female</label>
+                    </td>
+                </tr>
+
+                <tr>
+                    <th>Phone</th>
+                    <td>
+                        <input type="text" name="Nursephone" required maxlength="10" pattern="[0-9]{10}"
+                            inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                            title="Enter exactly 10 digits">
+                    </td>
+
+                </tr>
+
+                <tr>
+                    <th>Username</th>
+                    <td><input type="text" required name="username"></td>
+                </tr>
+
+                <tr>
+                    <th>Password</th>
+                    <td>
+                        <input type="password" name="password" required minlength="5"
+                            pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{5,}"
+                            title="Password must contain at least 1 uppercase, 1 lowercase, 1 number and minimum 5 characters">
+                    </td>
+
+                </tr>
+
+                <tr>
+                    <td colspan="2">
+                        <input type="submit" name="submit" value="Submit">
+                    </td>
+                </tr>
+            </table>
+            {% endif %}
+        </form>
+    </center>
+
+    <!-- ===== Nurse Table ===== -->
+    <table class="data-table">
+        <tr>
+            <th>Nurse ID</th>
+            <th>Dept ID</th>
+            <th>Name</th>
+            <th>Gender</th>
+            <th>Phone</th>
+            <th colspan="2">Action</th>
+        </tr>
+
+        {% for i in data['view'] %}
+        <tr>
+            <td>{{ i['login_id'] }}</td>
+            <td>{{ i['department_id'] }}</td>
+            <td>{{ i['nurse_name'] }}</td>
+            <td>{{ i['gender'] }}</td>
+            <td>{{ i['phone'] }}</td>
+            <td><a class="btn-danger" href="?action=delete&nur_id={{ i['nurse_id'] }}">Delete</a></td>
+            <td><a class="btn-info" href="?action=edit&nur_id={{ i['nurse_id'] }}">Edit</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    {% include 'footer.html' %}
+
+    <!-- ===== CSS ===== -->
+    <style>
+        .hero-title {
+            font-size: 45px;
+            color: #fff;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        /* ===== Titles ===== */
+        .page-title {
+            margin-top: 20px;
+            font-size: 32px;
+            color: #333;
+        }
+
+        /* ===== Form ===== */
+        form {
+            background: #fff;
+            width: 60%;
+            margin: 30px auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-table {
+            width: 100%;
+        }
+
+        .form-table th {
+            text-align: left;
+            padding: 10px;
+            color: #333;
+            width: 30%;
+        }
+
+        .form-table td {
+            padding: 10px;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        input[type="submit"] {
+            background: #007bff;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background: #0056b3;
+        }
+
+        /* ===== Data Table ===== */
+        .data-table {
+            width: 90%;
+            margin: 30px auto;
+            border-collapse: collapse;
+            background: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .data-table th {
+            background: #007bff;
+            color: white;
+            padding: 12px;
+        }
+
+        .data-table td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .data-table tr:hover {
+            background: #f1f1f1;
+        }
+
+        /* ===== Buttons ===== */
+        .btn-danger {
+            background: #dc3545;
+            color: #fff;
+            padding: 6px 10px;
+            border-radius: 4px;
+            text-decoration: none;
+        }
+
+        .btn-info {
+            background: #17a2b8;
+            color: #fff;
+            padding: 6px 10px;
+            border-radius: 4px;
+            text-decoration: none;
+        }
+
+        .btn-danger:hover,
+        .btn-info:hover {
+            opacity: 0.85;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 768px) {
+            form {
+                width: 90%;
+            }
+
+            .hero-title {
+                font-size: 30px;
+            }
+        }
+    </style>
+
+</body>
+
+</html>

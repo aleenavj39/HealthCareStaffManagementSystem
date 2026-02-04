@@ -1,0 +1,166 @@
+{% include 'patientheader.html' %}
+
+<style>
+
+    /* ----------------- PAGE BACKGROUND ----------------- */
+body {
+    background-image: url(/static/hos2.avif);
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+
+/* ----------------- FLEX LAYOUT ----------------- */
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+.page-wrapper {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.content {
+    flex: 1; /* ensures footer stays at bottom */
+}
+
+/* ----------------- TABLE CONTAINER ----------------- */
+.table-container {
+    width: 95%;
+    max-width: 900px;
+    margin: 40px auto;
+    overflow-x: auto;
+}
+
+/* Page Title */
+.table-title {
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    color: white;
+    font-size: 50px;
+    margin-bottom: 20px;
+    text-shadow: 0px 3px 8px rgba(0,0,0,0.7);
+}
+
+/* Table Styling */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    font-family: Arial, sans-serif;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Table Header */
+.table th {
+    padding: 12px 15px;
+    background-color: rgba(106, 13, 173, 0.9); /* Purple header */
+    text-align: left;
+    font-size: 18px;
+}
+
+/* Table Rows */
+.table td {
+    padding: 12px 15px;
+    font-size: 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+/* Hover Effect on Rows */
+.table tr:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Action Button */
+.btn {
+    padding: 8px 16px;
+    background-color: #2D0F40;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background-color: #461062;
+    transform: translateY(-2px);
+}
+
+/* Responsive Table */
+@media (max-width: 600px) {
+    .table-title {
+        font-size: 36px;
+    }
+    .table th, .table td {
+        font-size: 14px;
+        padding: 8px 10px;
+    }
+    .btn {
+        padding: 6px 12px;
+        font-size: 14px;
+    }
+}
+
+/* ----------------- STICKY FOOTER ----------------- */
+.sticky-footer {
+    background: rgba(0,0,0,0.85);
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 14px;
+    width: 100%;
+}
+</style>
+
+<div class="page-wrapper">
+    <div class="content">
+
+        <div class="table-container">
+            <h2 class="table-title">VIEW PRESCRIPTION</h2>
+
+            <table class="table">
+                <tr>
+                    <th>Sno</th>
+                    <th>Medicine Name</th>
+                    <th>Amount</th>
+                    <th>Action</th>
+                </tr>
+
+                {% if data['p'] %}
+                    {% for row in data['p'] %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ row['medicine_name'] }}</td>
+                        <td>{{ row['m_total'] }}</td>
+                        <td>
+                            <a href="patient_medicines_payment?bid={{ row['bookingmedicine_id'] }}"
+                               class="btn">
+                               Pay
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="4" style="text-align:center;">No prescriptions found</td>
+                    </tr>
+                {% endif %}
+            </table>
+        </div>
+
+    </div>
+
+    <!-- STICKY FOOTER -->
+    <div class="sticky-footer">
+        &copy; 2025 My Hospital. All Rights Reserved.
+    </div>
+</div>
+
+{% include 'footer.html' %}

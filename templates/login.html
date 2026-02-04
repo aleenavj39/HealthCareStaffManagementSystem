@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Login | Health Care</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: url("/static/hos2.avif") center/cover no-repeat;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(3px);
+      margin: 0;
+    }
+
+    .login-card {
+      width: 380px;
+      padding: 30px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.13);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: red; /* Changed text color to red */
+    }
+
+    .login-card h2 {
+      font-weight: bold;
+      margin-bottom: 25px;
+      text-align: center;
+      color: red; /* Header text red */
+    }
+
+    .form-control {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: red; /* Input text red */
+    }
+
+    .form-control::placeholder {
+      color: #ff9999; /* Light red placeholder */
+    }
+
+    .btn-login {
+      width: 100%;
+      border-radius: 25px;
+      font-weight: bold;
+    }
+
+    .link {
+      color: red; /* Links red */
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .link:hover {
+      text-decoration: underline;
+    }
+
+    /* Registration links animation */
+    #registrationLinks {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: all 0.4s ease;
+    }
+
+    #registrationLinks.show {
+      opacity: 1;
+      max-height: 500px; /* enough to show all links */
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="login-card">
+    <h2>Login</h2>
+
+    <form method="post">
+      <div class="mb-3">
+        <label>Username</label>
+        <input type="text" name="uname" class="form-control" placeholder="Enter Username" required>
+      </div>
+
+      <div class="mb-3">
+        <label>Password</label>
+        <input type="password" name="pwd" class="form-control" placeholder="Enter Password" required>
+      </div>
+
+      <button type="submit" name="submit" class="btn btn-primary btn-login mt-2">Login</button>
+
+      <p class="text-center mt-3">
+        New here? 
+        <a id="showLinks" class="link">Click here</a>
+      </p>
+
+      <!-- Hidden registration links -->
+      <div id="registrationLinks" class="text-center mt-2">
+        <a href="/registration" class="link d-block">Create Hospital Account</a>
+        <a href="/pharmacy_registration" class="link d-block">Create Pharmacy Account</a>
+        <a href="/patient_registration" class="link d-block">Create Patient Account</a>
+      </div>
+    </form>
+  </div>
+
+  <!-- JS to toggle registration links -->
+  <script>
+    const showLinks = document.getElementById('showLinks');
+    const registrationLinks = document.getElementById('registrationLinks');
+
+    showLinks.addEventListener('click', function (e) {
+      e.preventDefault();
+      registrationLinks.classList.toggle('show');
+      if (registrationLinks.classList.contains('show')) {
+        showLinks.textContent = "Hide registration links";
+      } else {
+        showLinks.textContent = "Click here";
+      }
+    });
+  </script>
+
+</body>
+
+</html>

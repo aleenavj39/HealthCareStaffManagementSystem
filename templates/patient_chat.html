@@ -1,0 +1,114 @@
+{% include 'patientheader.html' %}
+<style>
+.chat-container {
+    max-width: 800px;
+    margin: 40px auto;
+    background: #f1f1f1;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    height: 80vh;
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.3);
+}
+
+.chat-header {
+    background: #198754;
+    color: white;
+    padding: 15px;
+    font-size: 20px;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+}
+
+.chat-body {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background: #e5ddd5;
+}
+
+.chat-left, .chat-right {
+    max-width: 70%;
+    padding: 10px 15px;
+    margin: 8px 0;
+    border-radius: 15px;
+    font-size: 16px;
+}
+
+.chat-left {
+    background: #ffffff;
+    float: left;
+    clear: both;
+}
+
+.chat-right {
+    background: #198754;
+    color: white;
+    float: right;
+    clear: both;
+}
+
+.chat-footer {
+    display: flex;
+    padding: 10px;
+    background: white;
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+}
+
+.chat-footer input {
+    flex: 1;
+    padding: 12px;
+    border-radius: 25px;
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+.chat-footer button {
+    margin-left: 10px;
+    border-radius: 25px;
+    padding: 0 25px;
+}
+</style>
+
+<div class="chat-container">
+
+    <!-- HEADER -->
+    <div class="chat-header">
+        Chat with {{data['name']}}
+    </div>
+
+    <!-- CHAT BODY -->
+    <div class="chat-body" id="chatBox">
+
+        {% for row in data['chat'] %}
+            {% if row['sender_id']|int == data['did']|int %}
+                <div class="chat-left">
+                    {{row['message']}}
+                </div>
+            {% else %}
+                <div class="chat-right">
+                    {{row['message']}}
+                </div>
+            {% endif %}
+        {% endfor %}
+
+    </div>
+
+    <!-- FOOTER -->
+    <form method="post">
+        <div class="chat-footer">
+            <input type="text" name="msg" placeholder="Type a message..." required>
+            <button type="submit" name="submit" class="btn btn-success">Send</button>
+        </div>
+    </form>
+
+</div>
+
+<script>
+    // Auto scroll to bottom
+    let chatBox = document.getElementById("chatBox");
+    chatBox.scrollTop = chatBox.scrollHeight;
+</script>
+
+{% include 'footer.html' %}

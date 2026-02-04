@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sara Medical Assistant</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background: #f5f5f5;
+}
+
+/* Hero Section */
+.hero {
+  background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+              url('https://images.unsplash.com/photo-1580281657521-4c6b6c7b1d1b?w=1200') center/cover;
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+}
+
+.hero-content h1 {
+  font-size: 1.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.hero-content p {
+  font-size: 0.9rem;
+}
+
+/* Quotes */
+.quotes-section {
+  padding: 4rem 2rem;
+  background: white;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2.3rem;
+  color: #2ecc71;
+  margin-bottom: 3rem;
+}
+
+.quotes-grid {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.quote-card {
+  background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+  padding: 2rem;
+  border-radius: 20px;
+}
+
+.quote-text {
+  font-style: italic;
+  font-size: 1.1rem;
+}
+
+.quote-author {
+  text-align: right;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+/* Services */
+.destinations-section {
+  padding: 4rem 2rem;
+  background: #f8f9fa;
+}
+
+.destinations-grid {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.destination-card {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  padding: 1.5rem;
+}
+
+.destination-name {
+  color: #27ae60;
+  font-size: 1.4rem;
+}
+
+/* Health Tips */
+.tips-section {
+  padding: 4rem 2rem;
+  background: linear-gradient(135deg, #c2e9fb 0%, #a1c4fd 100%);
+}
+
+.tips-grid {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.tip-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.tip-title {
+  color: #2c3e50;
+}
+
+/* Footer */
+footer {
+  background: #2c3e50;
+  color: white;
+  text-align: center;
+  padding: 2rem;
+  font-size: 0.9rem;
+}
+
+/* Chatbot */
+#chatbot-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+}
+
+#chatbot-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+#chatbot-window {
+  display: none;
+  width: 350px;
+  height: 500px;
+  background: white;
+  border-radius: 20px;
+  position: absolute;
+  bottom: 90px;
+  right: 0;
+  overflow: hidden;
+  flex-direction: column;
+}
+
+#chatbot-header {
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  color: white;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+
+#chatbot-messages {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+  background: #f8f9fa;
+  font-size: 14px;
+}
+
+.bot-msg {
+  background: white;
+  padding: 10px;
+  border-radius: 15px;
+  margin-bottom: 10px;
+  max-width: 80%;
+}
+
+.user-msg {
+  background: #27ae60;
+  color: white;
+  padding: 10px;
+  border-radius: 15px;
+  margin-left: auto;
+  max-width: 80%;
+}
+
+#chatbot-input {
+  display: flex;
+  border-top: 1px solid #ddd;
+}
+
+#chatbot-input input {
+  flex: 1;
+  padding: 12px;
+  border: none;
+}
+
+#chatbot-input button {
+  background: #27ae60;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  cursor: pointer;
+}
+
+#close-chat {
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>🩺 Your Health, Our Priority</h1>
+    <p>Chat with Sara – Your Medical Assistant</p>
+  </div>
+</section>
+
+<section class="quotes-section">
+  <h2 class="section-title">Health Wisdom</h2>
+  <div class="quotes-grid">
+    <div class="quote-card">
+      <p class="quote-text">Prevention is better than cure.</p>
+      <p class="quote-author">- Desiderius Erasmus</p>
+    </div>
+    <div class="quote-card">
+      <p class="quote-text">A healthy outside starts from the inside.</p>
+      <p class="quote-author">- Robert Urich</p>
+    </div>
+    <div class="quote-card">
+      <p class="quote-text">Health is the greatest wealth.</p>
+      <p class="quote-author">- Virgil</p>
+    </div>
+  </div>
+</section>
+
+<section class="destinations-section">
+  <h2 class="section-title">Medical Support</h2>
+  <div class="destinations-grid">
+    <div class="destination-card">
+      <h3 class="destination-name">🧠 Symptom Guidance</h3>
+      <p>Understand common symptoms and possible causes.</p>
+    </div>
+    <div class="destination-card">
+      <h3 class="destination-name">💊 Medication Info</h3>
+      <p>General information about medicines and usage.</p>
+    </div>
+    <div class="destination-card">
+      <h3 class="destination-name">🥗 Lifestyle Advice</h3>
+      <p>Healthy habits, diet tips, and wellness guidance.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tips-section">
+  <h2 class="section-title">Health Tips</h2>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <h3 class="tip-title">Stay Hydrated</h3>
+      <p>Drink enough water every day.</p>
+    </div>
+    <div class="tip-card">
+      <h3 class="tip-title">Regular Exercise</h3>
+      <p>At least 30 minutes of activity daily.</p>
+    </div>
+    <div class="tip-card">
+      <h3 class="tip-title">Consult Professionals</h3>
+      <p>Always seek medical advice when needed.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Sara Medical Assistant</p>
+  <p><strong>Disclaimer:</strong> This chatbot is not a doctor. Always consult a healthcare professional.</p>
+</footer>
+
+<div id="chatbot-container">
+  <div id="chatbot-window">
+    <div id="chatbot-header">
+      Sara 🩺
+      <span id="close-chat">✖</span>
+    </div>
+    <div id="chatbot-messages">
+      <div class="bot-msg">
+        Hello! 👩‍⚕️ I’m Sara.<br>
+        How can I help with your health today?
+      </div>
+    </div>
+    <div id="chatbot-input">
+      <input id="user-input" placeholder="Ask a medical question..." />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+  <img src="/static/saraimage.png" id="chatbot-icon">
+</div>
+
+<script>
+const chatIcon = document.getElementById('chatbot-icon');
+const chatWindow = document.getElementById('chatbot-window');
+const closeChat = document.getElementById('close-chat');
+const userInput = document.getElementById('user-input');
+const messages = document.getElementById('chatbot-messages');
+
+chatIcon.onclick = () => {
+  chatWindow.style.display = chatWindow.style.display === 'flex' ? 'none' : 'flex';
+};
+
+closeChat.onclick = () => chatWindow.style.display = 'none';
+
+async function sendMessage() {
+  const msg = userInput.value.trim();
+  if (!msg) return;
+
+  messages.innerHTML += `<div class="user-msg">${msg}</div>`;
+  userInput.value = "";
+
+  messages.innerHTML += `<div class="bot-msg">Sara is typing...</div>`;
+
+  const res = await fetch("/api/chat_api", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ message: msg })
+  });
+
+  const data = await res.json();
+  messages.lastChild.remove();
+  messages.innerHTML += `<div class="bot-msg">${data.reply}</div>`;
+}
+</script>
+
+</body>
+</html>

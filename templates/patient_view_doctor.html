@@ -1,0 +1,252 @@
+{% include 'patientheader.html' %}
+
+<style>
+/* General Body */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f5f5;
+    margin: 0;
+    padding: 0;
+}
+
+/* Hero Section - FIXED */
+#hero {
+    background: url("/static/hos2.avif") center/cover no-repeat;
+    background-attachment: fixed; /* Optional: keeps background fixed while scrolling */
+    padding: 80px 20px 40px 20px;
+    color: white;
+    text-align: center;
+    min-height: 100vh; /* Changed from fixed height */
+    height: auto; /* Allow it to grow with content */
+}
+
+#hero p {
+    margin-top: 0;
+    margin-bottom: 30px;
+    font-weight: bold;
+    font-size: 50px;
+    color: white;
+}
+
+/* Search Inputs */
+.search-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 10;
+}
+
+.search-row input {
+    flex: 1 1 250px;
+    padding: 12px 15px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    position: relative;
+    z-index: 10;
+    background-color: white;
+    color: #333;
+}
+
+/* Card Styles */
+.card {
+    background: rgba(0, 0, 0, 0.85);
+    color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
+    transition: 0.3s;
+    width: 100%;
+    border-top: 4px solid #2ecc71;
+    border-bottom: 4px solid #2ecc71;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.card:hover {
+    transform: scale(1.03);
+}
+
+.card img {
+    height: 230px;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.card-details {
+    border-top: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+.btn-primary {
+    background-color: #2ecc71;
+    color: #fff;
+    border: none;
+    text-align: center;
+    padding: 8px 10px;
+    border-radius: 5px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-primary:hover {
+    background-color: #28b463;
+}
+
+.btn-success {
+    background-color: #3498db;
+    border: none;
+    color: white;
+    text-align: center;
+    padding: 8px 10px;
+    border-radius: 5px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-success:hover {
+    opacity: 0.9;
+}
+
+/* Button Row */
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+.button-row .btn {
+    flex: 1 1 calc(33% - 10px);
+    min-width: 100px;
+}
+
+/* Card Grid - FIXED */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.container .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    overflow: visible; /* Ensure no overflow hidden */
+}
+
+.col-md-4 {
+    flex: 1 1 calc(33.333% - 20px);
+    box-sizing: border-box;
+    max-width: calc(33.333% - 20px);
+}
+
+@media(max-width: 992px) {
+    .col-md-4 {
+        flex: 1 1 calc(50% - 20px);
+        max-width: calc(50% - 20px);
+    }
+}
+
+@media(max-width: 600px) {
+    .col-md-4 {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+    
+    #hero p {
+        font-size: 32px;
+    }
+}
+</style>
+
+<!-- ======= Hero Section ======= -->
+<section id="hero">
+    <div class="container">
+        <p>VIEW DOCTORS</p>
+
+     <!-- Search Bars -->
+        <div class="search-row">
+            <input type="text" id="nameSearch" placeholder="Search by Doctor Name">
+            <input type="text" id="hospitalSearch" placeholder="Search by Hospital">
+            <input type="text" id="departmentSearch" placeholder="Search by Department">
+        </div>
+
+
+        <!-- Doctor Cards (flow top to bottom) -->
+        <div class="row">
+            {% for row in data['doctors'] %}
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="{{ row['d_photo'] }}" alt="Doctor Image">
+
+                    <div class="card-details">
+                        <h4 class="card-title">Dr. {{ row['dfirst_name'] }} {{ row['dlast_name'] }}</h4>
+                        <p class="card-text" style="font-size: 16px;">
+                            <strong>Phone:</strong> {{ row['dphone'] }} <br>
+                            <strong>Email:</strong> {{ row['demail'] }} <br>
+                            <strong>Specialization:</strong> 
+                            <span class="department-name">{{ row['department_name'] }}</span><br>
+                            <hr>
+                            <strong>Hospital:</strong>
+                             <span class="hospital-name">{{ row['hospital_name'] }}</span> <span>{{ row['place'] }}</span><br>
+                        </p>
+                    </div>
+
+                    <div class="button-row">
+                        <a href="admin_view_rating?did={{ row['doctor_id'] }}" class="btn btn-primary" style="background-color: darkkhaki;">
+                            VIEW RATINGS
+                        </a>
+                        <a href="patient_view_schedule?did={{ row['doctor_id'] }}" class="btn btn-primary">
+                            Make Appointment
+                        </a>
+                        <a href="patient_chat?name={{row['dfirst_name']}}&id={{row['login_id']}}" class="btn btn-success">
+                            Chat with  Doctor
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+<!-- End Hero -->
+
+{% include 'footer.html' %}
+<script>
+function filterDoctors() {
+    let nameFilter = document.getElementById('nameSearch').value.toLowerCase();
+    let hospitalFilter = document.getElementById('hospitalSearch').value.toLowerCase();
+    let departmentFilter = document.getElementById('departmentSearch').value.toLowerCase();
+
+    let cards = document.querySelectorAll('.card');
+
+    cards.forEach(card => {
+        let name = card.querySelector('.card-title').innerText.toLowerCase();
+        let hospitalEl = card.querySelector('.hospital-name');
+        let departmentEl = card.querySelector('.department-name');
+
+        let hospital = hospitalEl ? hospitalEl.innerText.toLowerCase() : '';
+        let department = departmentEl ? departmentEl.innerText.toLowerCase() : '';
+
+        let matchesName = name.includes(nameFilter);
+        let matchesHospital = hospital.includes(hospitalFilter);
+        let matchesDepartment = department.includes(departmentFilter);
+
+        card.parentElement.style.display =
+            (matchesName && matchesHospital && matchesDepartment) ? '' : 'none';
+    });
+}
+
+document.getElementById('nameSearch').addEventListener('keyup', filterDoctors);
+document.getElementById('hospitalSearch').addEventListener('keyup', filterDoctors);
+document.getElementById('departmentSearch').addEventListener('keyup', filterDoctors);
+</script>

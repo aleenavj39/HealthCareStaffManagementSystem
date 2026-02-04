@@ -1,0 +1,23 @@
+{% include 'patientheader.html' %}
+
+<h1>VIEW SCHEDULES</h1>
+
+<table class="table" style="width: 500px;  ">
+		<tr>
+			<th>Slno</th>
+			<th>From Time</th>
+			<th>To Time</th>
+			
+		</tr>
+		{% for row in data['shedule'] %}
+		<tr>
+			<td>{{ loop.index}}</td>
+			<td>{{ row['ftime'] }}</td>
+			<td>{{ row['ttime'] }}</td>
+			<td><a href="?action=update&shid={{row['scheduling_id']}}&did={{data['did']}}" class="btn btn-warning">UPDATE</a></td>
+			<td><a href="?action=delete&shid={{row['scheduling_id']}}&did={{data['did']}}" class="btn btn-warning">DELETE</a></td>
+		</tr>
+		{% endfor %}
+	</td>
+</tr>
+</table>

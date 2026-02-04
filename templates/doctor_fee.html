@@ -1,0 +1,26 @@
+{% include 'doctor_header.html' %}
+<!-- ======= Hero Section ======= -->
+<section id="hero" class="d-flex flex-column justify-content-center">
+	<div class="container" data-aos="zoom-in" data-aos-delay="100">
+	  <!-- <h1></h1> -->
+	  <p><span  data-typed-items="Fee" style="font-family:bold;color:white;font-size:50px">FEE</span></p>
+
+	
+	<form method="post" enctype="multipart/form-data">
+	
+	<table border="2"  class="table" style="width: 600px; background-color: rgba(0, 0, 0, 0.7);color:white" >
+		<tr>
+			<th>Fees Amount</th>
+			<td><input type="text" pattern="[0-9]+" class="form-control" name="fee" required=""></td>
+		</tr>
+		<tr>
+			<td colspan="2" align="center"><input type="Submit" class="btn btn-primary" name="submit"></td>
+		</tr>
+	</table>
+	</form>
+
+	
+</div>
+</section><!-- End Hero -->
+
+{% include 'footer.html' %}

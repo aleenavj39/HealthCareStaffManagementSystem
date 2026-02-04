@@ -1,0 +1,267 @@
+{% include 'patientheader.html' %}
+
+<!-- ======= Hero Section ======= -->
+<section id="hero" class="d-flex flex-column justify-content-center"
+style="background: url('/static/hos2.avif'); background-size: cover; background-position: center;">
+    <div class="container" data-aos="zoom-in" data-aos-delay="100">
+        <h1 style="color:white;">Welcome Back</h1>
+
+        {% for row in data['user'] %}
+        <p>
+            <span class="typed" style="color:white;" 
+                data-typed-items="{{ row['first_name'] }}">
+            </span>
+        </p>
+        {% endfor %}
+
+    </div>
+</section>
+<!-- End Hero -->
+	
+<main id="main">
+</main>
+
+   <!-- Chatbot -->
+<div id="chatbot-container">
+
+  <!-- Chat Window -->
+  <div id="chatbot-window">
+    <div id="chatbot-header">
+      Sara 🤖
+      <span id="close-chat">✖</span>
+    </div>
+
+    <div id="chatbot-messages">
+      <div class="bot-msg">Welcome Sara 👋<br>How can I help you?</div>
+    </div>
+
+    <div id="chatbot-input">
+      <input type="text" id="user-input" placeholder="Type your message..." />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <!-- Chatbot Icon -->
+  <img src="/static/saraimage.png" alt="Chatbot" id="chatbot-icon">
+</div>
+<style>
+#chatbot-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+}
+
+#chatbot-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* Chat Window */
+#chatbot-window {
+  display: none;
+  width: 300px;
+  height: 400px;
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  position: absolute;
+  bottom: 90px;
+  right: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+#chatbot-header {
+  background: #0d6efd;
+  color: white;
+  padding: 10px;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Messages */
+#chatbot-messages {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+  font-size: 14px;
+}
+
+.bot-msg {
+  background: #f1f1f1;
+  padding: 8px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+}
+
+.user-msg {
+  background: #0d6efd;
+  color: white;
+  padding: 8px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  text-align: right;
+}
+
+/* Input */
+#chatbot-input {
+  display: flex;
+  border-top: 1px solid #ddd;
+}
+
+#chatbot-input input {
+  flex: 1;
+  padding: 8px;
+  border: none;
+  outline: none;
+}
+
+#chatbot-input button {
+  background: #0d6efd;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+#close-chat {
+  cursor: pointer;
+}
+/* Floating animation for chatbot icon */
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+
+#chatbot-icon {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Slide & fade animation */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+
+/* Hidden state */
+#chatbot-window.hidden {
+  display: none;
+}
+
+/* Message pop animation */
+@keyframes pop {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.bot-msg,
+.user-msg {
+  animation: pop 0.3s ease-in-out;
+}
+
+</style>
+
+
+<script>
+const chatIcon = document.getElementById('chatbot-icon');
+const chatWindow = document.getElementById('chatbot-window');
+const closeChat = document.getElementById('close-chat');
+const userInput = document.getElementById('user-input');
+const messagesContainer = document.getElementById("chatbot-messages");
+
+// Reset chat messages
+function resetChat() {
+    messagesContainer.innerHTML = `
+        <div class="bot-msg">
+            Welcome Sara 👋<br>How can I help you?
+        </div>
+    `;
+    userInput.value = "";
+}
+
+// Toggle Chat Window
+chatIcon.onclick = () => {
+    if (chatWindow.style.display === 'flex') {
+        chatWindow.style.display = 'none';
+        resetChat();   // clear chat when closing
+    } else {
+        chatWindow.style.display = 'flex';
+    }
+};
+
+// Close Chat
+closeChat.onclick = () => {
+    chatWindow.style.display = 'none';
+    resetChat();   // clear chat
+};
+
+// Send Message on Enter Key
+userInput.addEventListener("keypress", (event) => {
+    if (event.key === "Enter") {
+        sendMessage();
+    }
+});
+
+async function sendMessage() {
+    const message = userInput.value.trim();
+    if (message === "") return;
+
+    messagesContainer.innerHTML += `<div class="user-msg">${message}</div>`;
+    userInput.value = "";
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+    const typingId = "typing-" + Date.now();
+    messagesContainer.innerHTML += `<div class="bot-msg" id="${typingId}">Sara is thinking...</div>`;
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+    try {
+        const response = await fetch("/medical_chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message })
+        });
+
+        const data = await response.json();
+        document.getElementById(typingId).remove();
+
+        messagesContainer.innerHTML += `
+            <div class="bot-msg">${data.reply.replace(/\n/g, '<br>')}</div>
+        `;
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+    } catch (error) {
+        document.getElementById(typingId).remove();
+        messagesContainer.innerHTML += `
+            <div class="bot-msg">Sorry, I'm offline. Please try again.</div>
+        `;
+    }
+}
+</script>
+
+
+{% include 'footer.html' %}

@@ -1,0 +1,119 @@
+{% include 'doctor_header.html' %}
+
+<!-- ======= Hero Section ======= -->
+<section id="hero" class="d-flex flex-column justify-content-center">
+	<div class="container" data-aos="zoom-in" data-aos-delay="100">
+	  <!-- <h1></h1> -->
+	  <p><span data-typed-items="View Appointment" style="font-family:bold;color:white;font-size:50px">APPOINTMENT</span></p>
+
+	<style>
+  /* styles.css */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f5f5;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 3000px;
+    
+}
+
+table {
+    
+    border-collapse: collapse;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    border-radius: 8px;
+    width: 1200px; 
+    background-color: rgba(0, 0, 0, 0.7);
+    color:white
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #3498db;
+    color: #fff;
+}
+
+
+
+.btn {
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    display: inline-block;
+}
+
+.btn-primary {
+    background-color: #2ecc71;
+    color: #fff;
+}
+
+.btn-danger {
+    background-color: #e74c3c;
+    color: #fff;
+}
+
+
+
+</style>
+
+<table >
+    <tr>
+        <th>patient name</th>
+        <th>gender</th>
+        <th>DOB</th>
+        <th>place</th>
+        <th>phone</th>
+        <th>appointment date</th>
+        <th>appointment time</th>
+        <th>Status</th>
+        <th>Action</th>
+        <th>Medical reports</th>
+        <th>Upload Prescription/Fee</th>
+     
+    </tr>
+    {% for row in data['appointment'] %}
+    <tr>
+        <td>{{ row['patient_name'] }}</td>
+        <td>{{ row['gender'] }}</td>
+        <td>{{ row['dob'] }}</td>
+        <td>{{ row['place'] }}</td>
+        <td>{{ row['phone'] }}</td>
+        <td>{{ row['appointment_date'] }}</td>
+        <td>{{ row['date_time'] }}</td>
+        <td>{{ row['status'] }}</td>
+        <td>
+            {% if row['status']=='appointed' %}
+            <a class="btn btn-danger" href="?action=cancel&aid={{ row['appointment_id'] }}">Cancel</a>
+            {% else %}
+            <a class="btn btn-primary" href="?action=appoint&aid={{ row['appointment_id'] }}">Appoint</a>
+            {% endif %}
+        </td>
+        <td><a class="btn btn-primary" href="doctor_uploadmedicalreports?pid={{ row['patient_id'] }}&name={{ row['patient_name'] }}">Medical reports</a></td>
+        <td>
+         {% if row['status']=='paid' %}
+        <a class="btn btn-primary" href="doctoruploadprescription?aid={{ row['appointment_id'] }}">Upload Prescription</a>
+        {%else%}
+        <a class="btn btn-primary" href="doctor_fee?aid={{ row['appointment_id'] }}">Fee</a>
+        {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+
+</div>
+</section><!-- End Hero -->
+
+<main id="main">
+
+{% include 'footer.html' %}

@@ -1,0 +1,148 @@
+{% include 'patientheader.html' %}
+
+<link rel="stylesheet" href="/static/css/customer_caard_payment.css">
+
+<div class="payment-container">
+    <h3>Enter your card details</h3>
+
+    <form action="" method="post">
+        <table>
+            <tr>
+                <th>Card Number</th>
+                <td><input type="text" name="c_no" maxlength="16" minlength="16" placeholder="Card Number" required></td>
+            </tr>
+            <tr>
+                <th>Expiry (mm/yy)</th>
+                <td><input type="text" name="c_ex" maxlength="7" minlength="7" placeholder="Expiry(mm/yy)" required></td>
+            </tr>
+            <tr>
+                <th>Cvv</th>
+                <td><input type="password" name="cvv" maxlength="3" minlength="3" placeholder="Cvv" required></td>
+            </tr>
+            <tr>
+                <th>Card Holder Name</th>
+                <td><input type="text" name="name" placeholder="Card Holder Name" required></td>
+            </tr>
+            <tr>
+                <th>Amount</th>
+                <td>₹500/-</td>
+            </tr>
+            {% for i in data['view'] %}
+            <tr>
+                <th>₹{{ i['total'] }}</th>
+                <td>
+                    <input type="hidden" name="booking_id" value="{{ i['booking_id'] }}">
+                    <input type="hidden" name="amount" value="{{ i['total'] }}">
+                </td>
+            </tr>
+            {% endfor %}
+            <tr>
+                <th colspan="2">
+                    <input type="submit" name="submit" value="Pay Now">
+                </th>
+            </tr>
+        </table>
+    </form>
+</div>
+
+<style>
+/* Container styling */
+.payment-container {
+    max-width: 600px;
+    margin: 50px auto; /* Add space from top */
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    font-family: 'Poppins', sans-serif;
+    position: relative;
+    z-index: 1;
+}
+
+/* Heading */
+.payment-container h3 {
+    text-align: center;
+    color: #e50914;
+    margin-bottom: 30px;
+}
+
+/* Table styling */
+.payment-container table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.payment-container th, 
+.payment-container td {
+    padding: 12px;
+    text-align: left;
+}
+
+.payment-container th {
+    width: 40%;
+    font-weight: 600;
+    color: #333;
+}
+
+/* Inputs */
+.payment-container input[type="text"],
+.payment-container input[type="password"],
+.payment-container input[type="hidden"] {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+/* Submit button */
+.payment-container input[type="submit"] {
+    width: 100%;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    background-color: #e50914;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.payment-container input[type="submit"]:hover {
+    background-color: #b00710;
+}
+
+/* Footer spacing fix */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.payment-container {
+    flex: 1 0 auto; /* Grow to take available space above footer */
+}
+
+footer {
+    flex-shrink: 0; /* Footer won't overlap content */
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .payment-container th, 
+    .payment-container td {
+        display: block;
+        width: 100%;
+        text-align: left;
+        margin-bottom: 10px;
+    }
+
+    .payment-container th {
+        margin-top: 10px;
+    }
+}
+</style>
+
+{% include 'footer.html' %}
